@@ -31,6 +31,38 @@ It does not guess. Outlines are traced from the pictures in millimetres, parts a
 
 The longer version, with the reasons behind each rule, is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
+## Where the pictures and the project go
+
+Every model gets its own project folder with four sub-folders. Claude creates it when you pick the object; you only need to put the pictures in `Reference`.
+
+```text
+Documents/guns/ <NAME>_REPLICA/
+  Reference/    your pictures, numbered in the order of the list: 01_..., 02_..., ...
+  Scripts/      the build scripts (Claude writes these)
+  Renders/      renders, side-by-side pictures, scores (Claude writes these)
+  Final/        the .blend file and the exports (GLB, FBX, textures)
+```
+
+Use any parent folder you like; `Documents/guns` is just the default in the skill. Keep one project per object, and when you start a different poly mode for the same object, use a new folder (for example `<NAME>_HIGH`) so the old version stays untouched.
+
+**Giving Claude the pictures: two ways**
+
+| Way | How | Good for |
+|---|---|---|
+| **Folder (best)** | Save the pictures into `Reference/` and write "the images are in". | Many or large pictures. Nothing gets scaled down, and Claude can re-read them any time without using the chat. |
+| **Drag into the chat** | Drop the files into the message box (a batch at a time). | A few pictures, or a quick start. Claude saves them into `Reference/` first. |
+
+If the folder is empty, Claude says so and asks where the pictures are. It never builds from an older set by mistake.
+
+**Rules for the files**
+- PNG, JPG or WebP. Landscape 16:9 at the highest resolution your generator allows. The whole object should be at least about 1,000 pixels long in the master picture; more is better, because smaller pictures turn small parts into guesses.
+- Number them in the order of the list in prompt A, with a short name: `01_master_sides.png`, `02_whole_top_bottom.png`, `07_part_receiver.png`. The numbers are how Claude and you refer to a picture ("image 7 is wrong").
+- One object per picture, straight on, plain light background, no labels or arrows drawn on the picture.
+- Image 1 is the master. Approve it before making the others, because every other picture copies it.
+- Keep the originals. Claude converts copies if it needs to.
+
+**What to tell Claude with the pictures:** the real length of the object in millimetres (one number is enough), the modes you chose, and the project folder. Then paste prompt B.
+
 ## The dream loop
 
 The dream loop is the heart of the skill, based on [achimala/dream-loop](https://github.com/achimala/dream-loop) by [@achimala](https://github.com/achimala). It is a fixed cycle of **make, compare, name the mistakes, fix only those, repeat**, and it appears in both prompts: the one for the image generator and the one for the build. It is called a dream loop because you start from the target you dream of (the reference picture) and keep closing the gap to it, one honest measurement at a time.
