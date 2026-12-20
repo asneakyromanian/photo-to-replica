@@ -16,6 +16,10 @@ A skill for Claude that turns reference pictures of a physical object into a **m
 
 It does not guess. Outlines are traced from the pictures in millimetres, parts are built separately, and the result is compared with the pictures twice: with an outline score and with side-by-side close-ups. The close-up comparison has the last word.
 
+## Support the project
+
+If this skill helped you, **please star the repo** (the star button at the top right). It tells me people find it useful, so I can build more projects and keep improving the skill. Bug reports and ideas are welcome in the Issues tab.
+
 ## What you get
 
 - Two questions up front (how detailed, how many pictures) so nobody makes 37 pictures for a light game prop.
