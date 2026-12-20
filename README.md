@@ -1,10 +1,63 @@
+<p align="center"><img src="docs/banner.png" alt="photo-to-replica: reference pictures to a measured 3D replica in Blender" width="100%"></p>
+
 # photo-to-replica
 
-A Claude skill: from reference pictures to a detailed 3D replica of any physical object in Blender.
-It asks the poly mode (1.1 low, 1.2 medium, 1.3 high) and the detail mode (2.1 one picture, 2.2 twenty pictures, 2.3 one picture per view), writes the prompts for an image generator, checks the pictures, builds the model live in Blender, scores it with side-by-side close-ups, and prepares copies for selling or for a game engine.
+A skill for Claude that turns reference pictures of a physical object into a **measured, checked 3D replica in Blender**: a tool, a device, a vehicle part, a prop, an instrument, an appliance.
 
-Install: copy this folder to `~/.claude/skills/photo-to-replica`. It is meant to be used together with a hard-surface modelling skill that provides `hs_lib.py` (the example scripts load it from `~/.claude/skills/refmatch-hard-surface/scripts/`; that skill is not included here).
+It does not guess. Outlines are traced from the pictures in millimetres, parts are built separately, and the result is compared with the pictures twice: with an outline score and with side-by-side close-ups. The close-up comparison has the last word.
 
-Contents: `SKILL.md` (the workflow), `references/` (prompt templates and a worked case), `scripts/check_images.py`, `examples/` (a worked build).
+## What you get
 
-License: MIT (see `LICENSE`).
+- Two questions up front (how detailed, how many pictures) so nobody makes 37 pictures for a light game prop.
+- Ready-to-paste prompts for an image generator, with a repeat-until-right loop inside them.
+- A check of the pictures before any modelling: missing views, tilted views, left and right that disagree, invented text.
+- A live build in your open Blender, in separate, grouped parts that can move.
+- A report with real numbers: triangles, outline scores, what still differs, what was guessed, what was left off.
+- Copies for selling or for a game engine.
+
+## How it works, in one minute
+
+1. **Ask.** Poly mode: `1.1` low (about 25,000 triangles), `1.2` medium (about 150,000), `1.3` high (about 500,000). Detail mode: `2.1` one sheet, `2.2` twenty pictures with four angles each, `2.3` one picture per view and part.
+2. **Write two prompts.** Prompt A goes to the image generator and asks for straight-on, same-scale reference pictures on a plain background. Prompt B goes back to Claude and describes the build. Both contain the "dream loop": make, compare with the master, list the three biggest mistakes, fix, repeat.
+3. **Check the pictures.** One picture is the master and it wins every disagreement. Pictures that disagree with it are reported with the exact sentence that fixes them.
+4. **Measure.** One known real length turns pixels into millimetres.
+5. **Build.** Each part's outline is traced from the master and extruded; round parts get a real round section; details are cut at measured positions; one material per finish.
+6. **Compare and fix.** Render the model with the same framing as each picture, put the picture above and the render below, list the three biggest differences, fix them, count the triangles, repeat.
+7. **Deliver.** Bake the detail into textures and export GLB and FBX, or make a light copy for a game engine.
+
+The longer version, with the reasons behind each rule, is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
+## Install
+
+Copy this folder to `~/.claude/skills/photo-to-replica` and start Claude Code (or Claude with skills) with Blender and a Blender MCP connection available. Say what you want to model, or type `/start-3dmodel` if you have that command set up.
+
+The example scripts also load a modelling helper library (`hs_lib.py`) from a companion hard-surface skill that is **not** part of this repository.
+
+## What is in the repository
+
+| Path | What it is |
+|---|---|
+| `SKILL.md` | The skill: the whole workflow, step by step |
+| `references/prompts.md` | The prompt templates: sheet, 20 pictures, one picture per view, one small part, and the build prompt |
+| `references/beretta-case-study.md` | A full worked round with a timeline and every mistake |
+| `scripts/check_images.py` | Checks a folder of pictures: sizes, scale, left against right, cropping |
+| `examples/beretta-m9/` | The scripts and the 20 reference sheets of a finished pistol build (see its README) |
+| `docs/` | Banner and the long explanation |
+
+## Lessons the skill is built on
+
+- **A high outline score can still look wrong.** One model matched its pictures to about 97% on both sides and still looked like a flat blockout next to them. The outline cannot see round versus flat sections, missing gaps between parts or flat materials. So the close-up pair is the main check and the score is secondary.
+- **Tracing beats drawing.** Outlines drawn by eye stopped at about 90%. Outlines cut from the picture at four times the resolution reached 97% quickly.
+- **A flat outline extruded is a block.** Tubes, handles and housings need their real cross-section.
+- **Pictures decide the ceiling.** If the whole object is under about 1,000 pixels long, small parts are guessed. For high detail the master view should be as large as the generator can make it.
+- **Pictures from a generator disagree with each other.** Pick one master and say which pictures you will not follow.
+
+## Limits
+
+- It builds the outside only: no internal mechanism, no logos, no maker names, no serial numbers.
+- It is as good as the pictures. Generated top, bottom, front and rear views are often rolled or inconsistent, and no modelling fixes that; the skill says so instead of chasing the number.
+- A detailed bake can take 10 to 20 minutes.
+
+## Licence
+
+Code and text: MIT, see `LICENSE`. The images under `examples/` are generated pictures of a real product and are **not** covered by it; see the notice in `examples/beretta-m9/README.md`.
