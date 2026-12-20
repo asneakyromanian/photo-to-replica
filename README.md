@@ -27,6 +27,27 @@ It does not guess. Outlines are traced from the pictures in millimetres, parts a
 
 The longer version, with the reasons behind each rule, is in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
+## The dream loop
+
+The dream loop is the heart of the skill. It is a fixed cycle of **make, compare, name the mistakes, fix only those, repeat**, and it appears in both prompts: the one for the image generator and the one for the build. It is called a dream loop because you start from the target you dream of (the reference picture) and keep closing the gap to it, one honest measurement at a time.
+
+**In the picture-making prompt (prompt A)**
+1. Make the images of the batch, using the approved master picture as the input.
+2. Compare each one with the master: same proportions, same details in the same places, same colours, straight on, plain background?
+3. Name the mistakes. If there is one, make that image again and change nothing else.
+4. Write "IMAGE n DONE" only for images with no mistake, then wait for `NEXT`.
+
+**In the build prompt (prompt B)**
+1. Render the model in the same views and framing as the pictures.
+2. Score the outline of every view and make side-by-side close-ups, picture above and render below.
+3. Look very closely at thin edges, controls and joins. A good outline score does not mean the model looks like the picture.
+4. List the three biggest differences, fix them, keep a change only if it is better.
+5. Count the triangles against the chosen budget, then go back to step 1.
+
+**When it stops:** when the side views reach about 97% and the close-ups look the same, or when the pictures disagree with each other more than the model disagrees with them. In both cases the skill says which one it was.
+
+**Rules that keep it honest:** real scores only, never cropping or editing a picture to raise a score, the picture decides the shape and the model never "improves" it, and every stage is saved and shown.
+
 ## Install
 
 Copy this folder to `~/.claude/skills/photo-to-replica` and start Claude Code (or Claude with skills) with Blender and a Blender MCP connection available. Say what you want to model, or type `/start-3dmodel` if you have that command set up.
