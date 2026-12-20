@@ -79,6 +79,10 @@ The example scripts also load a modelling helper library (`hs_lib.py`) from a co
 - It is as good as the pictures. Generated top, bottom, front and rear views are often rolled or inconsistent, and no modelling fixes that; the skill says so instead of chasing the number.
 - A detailed bake can take 10 to 20 minutes.
 
+## Credits
+
+The **dream loop** idea (make a target, build toward it, have a critic compare the result with the target, loop until it matches) comes from the [dream-loop](https://github.com/achimala/dream-loop) skill by Anshu Chimala ([@anshuc](https://x.com/anshuc)), published under the MIT licence. This repository adapts that idea to reference pictures and measured 3D replicas in Blender: the loop here compares renders with reference pictures, scores outlines, and checks side-by-side close-ups. The adaptation and any mistakes in it are this repository's own.
+
 ## Licence
 
 Code and text: MIT, see `LICENSE`. The images under `examples/` are generated pictures of a real product and are **not** covered by it; see the notice in `examples/beretta-m9/README.md`.
