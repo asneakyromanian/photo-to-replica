@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="photo-to-replica: reference pictures to a measured 3D replica in Blender" width="100%"></p>
+<p align="center"><img src="docs/banner.png" alt="photo-to-replica: reference pictures to a measured 3D replica in Blender, with a rifle render built this way" width="100%"></p>
 
 # photo-to-replica
 
