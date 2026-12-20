@@ -18,6 +18,10 @@ Find out which step the user is at and start there:
 
 Worked examples with numbers and mistakes are in `references/` (read one the first time; they show what a good and a bad round looks like). Working scripts are in `examples/` and `scripts/`.
 
+## Model reminder (do this first)
+
+This workflow needs the strongest model. In your first reply of a new project, say in one line: "For best results run this on Claude Opus (`/model`)." Say it once per project, then carry on. If you know you are running on a small or fast model, say that quality will suffer and keep the close-up checks anyway.
+
 ## 0. Ask first: poly mode and detail mode
 
 **Never write a photo script before the user has chosen both modes.** The two choices change how many pictures they must make and how heavy the model gets, and only they know how much work and detail they want.

@@ -1,5 +1,11 @@
 <p align="center"><img src="docs/banner-m7.png" alt="photo-to-replica: reference pictures to a measured 3D replica in Blender, with a rifle render built this way" width="100%"></p>
 
+# USE OPUS FOR BEST RESULTS
+
+> **This skill needs a strong model.** It traces outlines, writes long Blender scripts and judges close-up comparisons, and weaker models skip the checks and call a flat blockout "done". Run it on **Claude Opus** (the strongest model you have), not on a small or fast one.
+> In Claude Code type `/model` and pick Opus before you start. The skill also reminds you in its first reply.
+
+
 # photo-to-replica
 
 [![Built on dream-loop by @achimala](https://img.shields.io/badge/built%20on-dream--loop%20by%20%40achimala-2ea44f)](https://github.com/achimala/dream-loop) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
