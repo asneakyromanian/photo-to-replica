@@ -2,6 +2,10 @@
 
 # photo-to-replica
 
+[![Built on dream-loop by @achimala](https://img.shields.io/badge/built%20on-dream--loop%20by%20%40achimala-2ea44f)](https://github.com/achimala/dream-loop) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+> The dream loop in this skill is based on [achimala/dream-loop](https://github.com/achimala/dream-loop) by [@achimala](https://github.com/achimala) (Anshu Chimala). Thank you for the idea.
+
 A skill for Claude that turns reference pictures of a physical object into a **measured, checked 3D replica in Blender**: a tool, a device, a vehicle part, a prop, an instrument, an appliance.
 
 It does not guess. Outlines are traced from the pictures in millimetres, parts are built separately, and the result is compared with the pictures twice: with an outline score and with side-by-side close-ups. The close-up comparison has the last word.
@@ -29,7 +33,7 @@ The longer version, with the reasons behind each rule, is in [docs/HOW_IT_WORKS.
 
 ## The dream loop
 
-The dream loop is the heart of the skill. It is a fixed cycle of **make, compare, name the mistakes, fix only those, repeat**, and it appears in both prompts: the one for the image generator and the one for the build. It is called a dream loop because you start from the target you dream of (the reference picture) and keep closing the gap to it, one honest measurement at a time.
+The dream loop is the heart of the skill, based on [achimala/dream-loop](https://github.com/achimala/dream-loop) by [@achimala](https://github.com/achimala). It is a fixed cycle of **make, compare, name the mistakes, fix only those, repeat**, and it appears in both prompts: the one for the image generator and the one for the build. It is called a dream loop because you start from the target you dream of (the reference picture) and keep closing the gap to it, one honest measurement at a time.
 
 **In the picture-making prompt (prompt A)**
 1. Make the images of the batch, using the approved master picture as the input.
@@ -81,7 +85,7 @@ The example scripts also load a modelling helper library (`hs_lib.py`) from a co
 
 ## Credits
 
-The **dream loop** idea (make a target, build toward it, have a critic compare the result with the target, loop until it matches) comes from the [dream-loop](https://github.com/achimala/dream-loop) skill by Anshu Chimala ([@anshuc](https://x.com/anshuc)), published under the MIT licence. This repository adapts that idea to reference pictures and measured 3D replicas in Blender: the loop here compares renders with reference pictures, scores outlines, and checks side-by-side close-ups. The adaptation and any mistakes in it are this repository's own.
+The **dream loop** idea (make a target, build toward it, have a critic compare the result with the target, loop until it matches) comes from the [dream-loop](https://github.com/achimala/dream-loop) skill by Anshu Chimala ([@achimala](https://github.com/achimala), [@anshuc](https://x.com/anshuc)), published under the MIT licence. This repository adapts that idea to reference pictures and measured 3D replicas in Blender: the loop here compares renders with reference pictures, scores outlines, and checks side-by-side close-ups. The adaptation and any mistakes in it are this repository's own.
 
 ## Licence
 
