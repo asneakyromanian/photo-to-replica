@@ -6,3 +6,5 @@ It asks the poly mode (1.1 low, 1.2 medium, 1.3 high) and the detail mode (2.1 o
 Install: copy this folder to `~/.claude/skills/photo-to-replica`. It is meant to be used together with a hard-surface modelling skill that provides `hs_lib.py` (the example scripts load it from `~/.claude/skills/refmatch-hard-surface/scripts/`; that skill is not included here).
 
 Contents: `SKILL.md` (the workflow), `references/` (prompt templates and a worked case), `scripts/check_images.py`, `examples/` (a worked build).
+
+License: MIT (see `LICENSE`).
