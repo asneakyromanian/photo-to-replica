@@ -1,6 +1,6 @@
 # one material per finish: dark blued steel (slide, barrel), matte dark frame, black polymer, white and red marks
 import bpy, math
-exec(open("~/.claude/skills/refmatch-hard-surface/scripts/hs_lib.py").read(), globals())
+exec(open(__import__("os").path.expanduser("~/.claude/skills/refmatch-hard-surface/scripts/hs_lib.py")).read(), globals())
 def assign():
     blued = finish("M9_BluedSteel", "#303337", 0.85, (0.28, 0.40), bump_scale=5.0, bump_strength=0.03, grain=(0.04, 3, 3), cavity=0.45, edge_radius=0.4)
     barrel = finish("M9_BarrelSteel", "#33363A", 0.9, (0.26, 0.36), bump_scale=5.0, bump_strength=0.02, grain=(0.04, 3, 3), cavity=0.4, edge_radius=0.3)

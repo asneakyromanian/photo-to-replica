@@ -1,7 +1,7 @@
 # headless shaded renders of a saved file:  blender -b FILE --python shots.py -- ROOT OUT shot...
 import bpy, sys, traceback
 ROOT, OUT = sys.argv[sys.argv.index("--") + 1:][:2]; names = sys.argv[sys.argv.index("--") + 3:]
-SK = "~/.claude/skills/refmatch-hard-surface/scripts/"
+SK = __import__("os").path.expanduser("~/.claude/skills/refmatch-hard-surface/scripts/")
 pr = bpy.context.preferences.addons["cycles"].preferences
 for dev in ("OPTIX", "CUDA"):
     try:

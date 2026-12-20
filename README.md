@@ -96,9 +96,34 @@ The dream loop is the heart of the skill, based on [achimala/dream-loop](https:/
 
 ## Install
 
-Copy this folder to `~/.claude/skills/photo-to-replica` and start Claude Code (or Claude with skills) with Blender and a Blender MCP connection available. Say what you want to model, or type `/start-3dmodel` if you have that command set up.
+The skill comes with two companions that it needs. Copy all three folders into your skills folder, then start Claude Code with Blender and a Blender MCP connection available.
 
-The example scripts also load a modelling helper library (`hs_lib.py`) from a companion hard-surface skill that is **not** part of this repository.
+```bash
+git clone https://github.com/asneakyromanian/photo-to-replica
+cd photo-to-replica
+mkdir -p ~/.claude/skills/photo-to-replica
+cp -r SKILL.md references scripts examples ~/.claude/skills/photo-to-replica/
+cp -r companions/refmatch-hard-surface companions/start-3dmodel ~/.claude/skills/
+```
+
+On Windows PowerShell:
+
+```powershell
+git clone https://github.com/asneakyromanian/photo-to-replica
+cd photo-to-replica
+$s = "$HOME\.claude\skills"
+New-Item -ItemType Directory -Force "$s\photo-to-replica" | Out-Null
+Copy-Item -Recurse SKILL.md,references,scripts,examples "$s\photo-to-replica"
+Copy-Item -Recurse companions\refmatch-hard-surface,companions\start-3dmodel $s
+```
+
+| Folder | What it is |
+|---|---|
+| `photo-to-replica` | The main skill: questions, prompts, checks, build, delivery |
+| `refmatch-hard-surface` | The modelling tools: tracing, Booleans, materials, scoring, baking. The example scripts load `hs_lib.py` from here. Needs Python with OpenCV |
+| `start-3dmodel` | The `/start-3dmodel` command that asks the two questions and starts a project |
+
+Say what you want to model, or type `/start-3dmodel`. The scripts find the companion with `~/.claude/skills/...` and expand it themselves, so no path editing is needed.
 
 ## What is in the repository
 
@@ -109,6 +134,7 @@ The example scripts also load a modelling helper library (`hs_lib.py`) from a co
 | `references/beretta-case-study.md` | A full worked round with a timeline and every mistake |
 | `scripts/check_images.py` | Checks a folder of pictures: sizes, scale, left against right, cropping |
 | `examples/beretta-m9/` | The scripts and the 20 reference sheets of a finished pistol build (see its README) |
+| `companions/` | The two skills it needs: `refmatch-hard-surface` and `start-3dmodel` |
 | `docs/` | Banner and the long explanation |
 
 ## Lessons the skill is built on

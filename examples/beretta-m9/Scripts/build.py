@@ -2,7 +2,7 @@
 import sys, math, bpy, bmesh
 from mathutils import Vector, Matrix
 COLL_NAME = "M9_Replica"
-exec(open("~/.claude/skills/refmatch-hard-surface/scripts/hs_lib.py").read(), globals())
+exec(open(__import__("os").path.expanduser("~/.claude/skills/refmatch-hard-surface/scripts/hs_lib.py")).read(), globals())
 exec(open(ROOT + "/Scripts/common.py").read(), globals())
 exec(open(ROOT + "/Scripts/outlines.py").read(), globals())
 import os

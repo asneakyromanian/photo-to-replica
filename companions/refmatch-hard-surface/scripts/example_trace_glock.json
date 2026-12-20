@@ -1,0 +1,18 @@
+{
+  "image": "ref/sheet.png",
+  "crop": [120, 55, 630, 385],
+  "wipe": [[120, 360, 470, 385]],
+  "threshold": 160,
+  "upsample": 4,
+  "origin_px": [580.5, 123.5],
+  "scale_px": [137.0, 580.5],
+  "scale_mm": 186.0,
+  "x_dir": -1,
+  "parts": [
+    {"name": "slide", "rows": [70.5, 123.5], "eps": 1.2},
+    {"name": "frame", "rows": [124.0, 364.5], "eps": 1.5, "hole_name": "guard_opening", "inside_hole_name": "trigger"},
+    {"name": "baseplate", "rows": [365.0, 385], "eps": 1.2}
+  ],
+  "out": "ref/left_outlines_test.json",
+  "debug": "ref/trace_debug_test.png"
+}
